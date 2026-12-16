@@ -1,0 +1,650 @@
+.education-page {
+  display: grid;
+  gap: 20px;
+}
+
+.education-heading,
+.education-detail-heading,
+.education-marketplace-tools,
+.education-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.education-heading h1,
+.education-detail-heading h1 {
+  margin: 11px 0 10px;
+  color: #302b27;
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.12;
+}
+
+.education-heading .welcome-copy,
+.education-detail-heading .welcome-copy {
+  max-width: 650px;
+  margin: 0;
+  color: #81776d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.education-preview-label,
+.education-price-tag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid #e8dfd4;
+  border-radius: 999px;
+  color: #806544;
+  background: #f7f1e9;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.education-preview-label > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c39750;
+}
+
+.education-preview-note {
+  padding: 12px 15px;
+  border: 1px solid #e7d8c8;
+  border-radius: 9px;
+  color: #715e4b;
+  background: #fbf6ef;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.education-tabs,
+.education-learning-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.education-tabs {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8dfd4;
+}
+
+.education-tabs button,
+.education-learning-filters button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #766b60;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.education-tabs button:hover,
+.education-learning-filters button:hover {
+  background: #f1eae2;
+}
+
+.education-tabs button.is-active,
+.education-learning-filters button.is-active {
+  border-color: #e0cbbb;
+  color: #684a39;
+  background: #f5ebe3;
+}
+
+.education-marketplace-tools {
+  align-items: center;
+  margin-top: 2px;
+}
+
+.education-marketplace-tools h2,
+.education-section-heading h2 {
+  margin: 5px 0 0;
+  color: #39342e;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.education-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.education-filters label {
+  display: grid;
+  gap: 5px;
+  color: #746b61;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.education-filters select {
+  min-width: 130px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #e1d7cc;
+  border-radius: 7px;
+  color: #403a34;
+  background: #fffdfa;
+  font: inherit;
+  font-size: 10px;
+}
+
+.education-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 15px;
+}
+
+.education-course-card {
+  overflow: hidden;
+  border: 1px solid #e8dfd4;
+  border-radius: 11px;
+  background: #fffdfa;
+  box-shadow: 0 2px 6px #3028200a;
+}
+
+.education-course-art {
+  position: relative;
+  display: grid;
+  min-height: 142px;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ddc6b1, #a77c63);
+}
+
+.education-course-art::before,
+.education-course-art::after {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid #fff9f155;
+  border-radius: 50%;
+  content: '';
+}
+
+.education-course-art::before {
+  transform: translate(-45px, 46px);
+}
+
+.education-course-art::after {
+  width: 260px;
+  height: 260px;
+  transform: translate(80px, -20px);
+}
+
+.education-course-art.type-color {
+  background: linear-gradient(135deg, #ead9c5, #9b7058);
+}
+
+.education-course-art.type-cutting-styling {
+  background: linear-gradient(135deg, #e1d4c7, #85766b);
+}
+
+.education-course-art.type-extensions {
+  background: linear-gradient(135deg, #e7d7c8, #a9896f);
+}
+
+.education-course-art.type-business {
+  background: linear-gradient(135deg, #d9d3c8, #807b6b);
+}
+
+.education-course-play {
+  z-index: 1;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding-left: 3px;
+  border: 1px solid #fff8f1b3;
+  border-radius: 50%;
+  color: #fffaf3;
+  background: #342d2790;
+  font-size: 13px;
+}
+
+.education-course-art-label {
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+  z-index: 1;
+  padding: 5px 7px;
+  border-radius: 4px;
+  color: #fffaf3;
+  background: #342d2790;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.education-course-content {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+}
+
+.education-course-metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8a8076;
+  font-size: 9px;
+}
+
+.education-course-metadata strong {
+  color: #765442;
+  font-size: 10px;
+}
+
+.education-course-metadata strong.is-free {
+  color: #587351;
+}
+
+.education-course-content h3 {
+  margin: 0;
+  color: #39342e;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.education-course-content > p {
+  min-height: 32px;
+  margin: 0;
+  color: #81776d;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.education-course-facts {
+  display: grid;
+  gap: 4px;
+  color: #8a8076;
+  font-size: 8px;
+}
+
+.education-course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding-top: 3px;
+}
+
+.education-primary-button,
+.education-secondary-button,
+.education-icon-button,
+.education-back-button {
+  min-height: 33px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.education-primary-button {
+  margin-left: auto;
+  color: #fffaf3;
+  background: #765442;
+}
+
+.education-primary-button:hover {
+  background: #624234;
+}
+
+.education-secondary-button {
+  border-color: #d8c6b7;
+  color: #765442;
+  background: #fffdfa;
+}
+
+.education-secondary-button:hover {
+  background: #f7f0e9;
+}
+
+.education-icon-button,
+.education-back-button {
+  border-color: #e8dfd4;
+  color: #766b60;
+  background: #fffdfa;
+}
+
+.education-icon-button[aria-pressed='true'] {
+  border-color: #e0cbbb;
+  color: #765442;
+  background: #f7f0e9;
+}
+
+.education-icon-button:hover,
+.education-back-button:hover {
+  background: #f7f0e9;
+}
+
+.education-learning-section {
+  display: grid;
+  gap: 15px;
+}
+
+.education-learning-section .education-section-heading {
+  align-items: center;
+}
+
+.education-section-heading > span {
+  color: #8a8076;
+  font-size: 9px;
+}
+
+.education-empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #d9c9b9;
+  border-radius: 10px;
+  color: #81776d;
+  background: #fffdfa;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.education-back-button {
+  justify-self: start;
+}
+
+.education-detail-heading {
+  align-items: flex-start;
+}
+
+.education-detail-heading h1 {
+  font-size: clamp(32px, 4vw, 43px);
+}
+
+.education-price-tag {
+  font-size: 10px;
+}
+
+.education-video-placeholder {
+  display: flex;
+  min-height: 180px;
+  align-items: center;
+  gap: 16px;
+  padding: 25px;
+  border: 1px solid #e7d8c8;
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse at 82% 15%, #c8a58d55, transparent 38%),
+    linear-gradient(135deg, #ede1d4, #d4b8a2);
+}
+
+.education-video-placeholder-mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding-left: 4px;
+  border: 1px solid #fffaf3aa;
+  border-radius: 50%;
+  color: #fffaf3;
+  background: #342d2790;
+  font-size: 15px;
+}
+
+.education-video-placeholder > div:last-child {
+  max-width: 430px;
+}
+
+.education-video-placeholder strong {
+  color: #39342e;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.education-video-placeholder p,
+.education-locked-card p {
+  margin: 7px 0 0;
+  color: #715e4b;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.education-locked-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #e8dfd4;
+  border-radius: 10px;
+  background: #fffdfa;
+}
+
+.education-locked-card h2,
+.education-lessons-section h2 {
+  margin: 5px 0 0;
+  color: #39342e;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.education-lessons-section {
+  display: grid;
+  gap: 12px;
+}
+
+.education-lesson-list {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #e8dfd4;
+  border-radius: 10px;
+  background: #fffdfa;
+}
+
+.education-lesson-row {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 13px;
+  border-bottom: 1px solid #eee7de;
+}
+
+.education-lesson-row:last-child {
+  border-bottom: 0;
+}
+
+.education-lesson-number {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #765442;
+  background: #f4ece4;
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.education-lesson-row > div {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.education-lesson-row strong {
+  color: #49423b;
+  font-size: 10px;
+}
+
+.education-lesson-row > div > span {
+  color: #8a8076;
+  font-size: 8px;
+}
+
+.education-lesson-row button {
+  min-width: 88px;
+  min-height: 30px;
+  padding: 6px 9px;
+  border: 1px solid #d8c6b7;
+  border-radius: 7px;
+  color: #765442;
+  background: #fffdfa;
+  font: inherit;
+  font-size: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.education-lesson-row button.is-watched {
+  border-color: #d6e0d1;
+  color: #587351;
+  background: #f2f7ef;
+}
+
+.education-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #29252180;
+}
+
+.education-purchase-dialog {
+  position: relative;
+  width: min(100%, 430px);
+  padding: 25px;
+  border: 1px solid #e8dfd4;
+  border-radius: 12px;
+  background: #fffdfa;
+  box-shadow: 0 16px 50px #211b1633;
+}
+
+.education-purchase-dialog h2 {
+  margin: 12px 24px 8px 0;
+  color: #39342e;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.education-purchase-dialog p {
+  margin: 0;
+  color: #81776d;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.education-dialog-close {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  color: #766b60;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.education-dialog-close:hover {
+  background: #f1eae2;
+}
+
+.education-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.education-primary-button:focus-visible,
+.education-secondary-button:focus-visible,
+.education-icon-button:focus-visible,
+.education-back-button:focus-visible,
+.education-tabs button:focus-visible,
+.education-learning-filters button:focus-visible,
+.education-lesson-row button:focus-visible,
+.education-dialog-close:focus-visible,
+.education-filters select:focus-visible {
+  outline: 2px solid #9a6b52;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .education-course-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .education-heading,
+  .education-detail-heading,
+  .education-marketplace-tools {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .education-filters {
+    width: 100%;
+  }
+
+  .education-filters label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .education-filters select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .education-course-actions {
+    align-items: stretch;
+  }
+
+  .education-primary-button {
+    margin-left: 0;
+  }
+
+  .education-locked-card,
+  .education-video-placeholder {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .education-lesson-row {
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .education-lesson-row button {
+    min-width: 76px;
+  }
+}

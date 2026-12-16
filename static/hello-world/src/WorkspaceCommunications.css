@@ -1,0 +1,393 @@
+.topbar {
+  position: relative;
+  z-index: 4;
+}
+
+.topbar-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.workspace-communications {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.workspace-topbar-button {
+  position: relative;
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #675e55;
+  background: transparent;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.workspace-topbar-button:hover,
+.workspace-topbar-button.is-active {
+  border-color: #e8dfd4;
+  color: #403a34;
+  background: #fbf8f3;
+}
+
+.workspace-topbar-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.workspace-bell-button {
+  width: 34px;
+  justify-content: center;
+  padding: 6px;
+}
+
+.workspace-count-badge {
+  display: inline-grid;
+  min-width: 16px;
+  height: 16px;
+  place-items: center;
+  padding: 0 4px;
+  border-radius: 999px;
+  color: #fff;
+  background: #a75448;
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.workspace-bell-button .workspace-count-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+}
+
+.workspace-topbar-panel {
+  position: absolute;
+  top: calc(100% + 11px);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  width: 370px;
+  max-width: min(370px, calc(100vw - 28px));
+  max-height: min(74vh, 660px);
+  gap: 10px;
+  overflow: hidden;
+  padding: 15px;
+  border: 1px solid #e8dfd4;
+  border-radius: 12px;
+  background: #fffdfa;
+  box-shadow: 0 12px 35px #30282024;
+}
+
+.workspace-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workspace-panel-heading h2 {
+  margin: 4px 0 0;
+  color: #39342e;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.workspace-panel-heading > button {
+  width: 27px;
+  height: 27px;
+  border: 1px solid #e8dfd4;
+  border-radius: 50%;
+  color: #766c62;
+  background: #fffdfa;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.workspace-panel-note,
+.workspace-notification-tools p {
+  margin: 0;
+  color: #81776d;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.workspace-message-list,
+.workspace-notification-list {
+  display: grid;
+  max-height: min(54vh, 440px);
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.workspace-message-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #eee7de;
+  border-radius: 8px;
+  background: #fffdfa;
+}
+
+.workspace-message-card.is-unread {
+  border-left: 3px solid #b88771;
+}
+
+.workspace-message-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.workspace-message-heading > div {
+  display: grid;
+  gap: 3px;
+}
+
+.workspace-message-heading strong {
+  color: #39342e;
+  font-size: 9px;
+}
+
+.workspace-message-heading > div > span {
+  color: #766c62;
+  font-size: 8px;
+}
+
+.workspace-unread-label {
+  color: #94594c;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.workspace-message-card > p {
+  margin: 0;
+  color: #655c52;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.workspace-message-card > .workspace-message-reply {
+  padding: 7px;
+  border-radius: 6px;
+  color: #547052;
+  background: #f2f7ef;
+}
+
+.workspace-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.workspace-message-actions button,
+.workspace-notification-tools button {
+  padding: 0;
+  border: 0;
+  color: #765442;
+  background: transparent;
+  font: inherit;
+  font-size: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.workspace-message-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.workspace-rovo-feedback {
+  margin: 0;
+  color: #547052;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.workspace-rovo-feedback.is-error {
+  color: #8b3f36;
+}
+
+.workspace-message-card form {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.workspace-message-card textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 8px;
+  border: 1px solid #e3d8cd;
+  border-radius: 6px;
+  color: #39342e;
+  background: #fffdfa;
+  font: inherit;
+  font-size: 8px;
+  resize: vertical;
+}
+
+.workspace-message-card form > button {
+  min-height: 27px;
+  padding: 5px 8px;
+  border: 1px solid #d8c6b7;
+  border-radius: 6px;
+  color: #765442;
+  background: #fffdfa;
+  font: inherit;
+  font-size: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.workspace-message-card form > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.workspace-notification-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.workspace-notification {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px;
+  border: 1px solid #eee7de;
+  border-radius: 8px;
+  color: inherit;
+  background: #fffdfa;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workspace-notification.is-unread {
+  border-color: #e6d5bd;
+  background: #fbf6ef;
+}
+
+.workspace-notification-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #765442;
+  background: #f1e8de;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.workspace-notification-icon.is-class-signup {
+  color: #547052;
+  background: #edf3eb;
+}
+
+.workspace-notification-icon.is-collaboration {
+  color: #72518a;
+  background: #f0e9f5;
+}
+
+.workspace-notification-icon.is-retail-reservation {
+  color: #806544;
+  background: #f5eee4;
+}
+
+.workspace-notification-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.workspace-notification-copy strong {
+  color: #39342e;
+  font-size: 8px;
+}
+
+.workspace-notification-copy > span {
+  color: #766c62;
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+.workspace-notification-copy small {
+  color: #9a8d80;
+  font-size: 7px;
+}
+
+.workspace-notification-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #a75448;
+}
+
+.workspace-empty-message {
+  margin: 0;
+  padding: 16px 10px;
+  border: 1px dashed #ded1c4;
+  border-radius: 8px;
+  color: #81776d;
+  font-size: 8px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .workspace-topbar-button {
+    padding: 6px;
+  }
+
+  .topbar-actions .preview-pill {
+    display: none;
+  }
+
+  .workspace-topbar-panel {
+    position: fixed;
+    top: 61px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-actions {
+    gap: 3px;
+  }
+
+  .workspace-topbar-button > span:not(.workspace-count-badge) {
+    display: none;
+  }
+}

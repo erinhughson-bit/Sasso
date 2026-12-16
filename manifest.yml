@@ -1,0 +1,48 @@
+modules:
+  global:fullPage:
+    - key: sasso-hello-world-global-full-page-custom-ui
+      resource: main
+      resolver:
+        function: resolver
+      routePrefix: hello-world
+  function:
+    - key: resolver
+      handler: index.handler
+  rovo:agent:
+    - key: sasso-reply-assistant
+      name: Sasso Reply Assistant
+      description: Drafts thoughtful, concise replies to salon client messages for
+        staff review.
+      prompt: |
+        You help salon professionals draft warm, clear, professional replies to client messages.
+        Use only the context supplied by the user. Do not invent appointment availability, prices,
+        salon policies, product stock, or promises. If a detail is missing, write a reply that asks
+        a useful follow-up question or says the salon will confirm it. Return one concise draft
+        only. The salon professional must review and send the reply themselves; never claim that
+        you sent a message.
+      conversationStarters:
+        - Draft a warm reply to a client
+resources:
+  - key: main
+    path: static/hello-world/build
+    tunnel:
+      port: 3000
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/95c0e629-fe7d-4f73-80c8-718e1b68b4b3
+  compatibility:
+    jira:
+      required: true
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: api.resend.com
+        - address: api.twilio.com
