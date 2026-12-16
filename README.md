@@ -1,117 +1,144 @@
 # Sasso Pro
+### Connecting Professionals. Empowering Careers. Modernizing Specialized Industries.
 
-Sasso Pro is the professional-facing Atlassian Forge app for hairstylists, salon owners, educators, distributors, and beauty brands. This project is the foundation for salon management, professional community, education, and promotion management.
+Sasso Pro is an Atlassian Forge-powered professional ecosystem designed to bring fragmented industry tools together in one connected workspace.
 
-The consumer-facing Sasso app is a separate application with its own interface and navigation. It is not part of this Forge UI. In the future, the two apps can share backend services and data where appropriate—for example, promotions created in Sasso Pro may be published for clients to discover in Sasso.
+Across cosmetology and other specialized trade industries, professionals often rely on disconnected applications and platforms to manage appointments, promote their services, find employment, advertise available rental spaces, discover local events, access education, and manage inventory. These disconnected systems create unnecessary barriers to running a business, building professional relationships, and advancing a career.
 
-The professional workspace opens to a salon-named workspace with a full-width appointment calendar and employee profiles. Clients remains a separate, directory-only navigation section to avoid duplicating the calendar. Client profiles now have an optional birthday field and a general “Details” field; birthdays are not required, and automated birthday texts are not enabled. Client additions and edits remain preview-only. Product-introduction content is available through the optional “Why Choose Sasso Pro” link at the bottom of the sidebar rather than as a main navigation item.
+Sasso Pro was created to address that fragmentation by bringing these essential professional resources into one ecosystem.
 
-The current interface includes preview workflows for clients, appointments, community events, promotions, and inventory. The Community page shows fictional event and opportunity listings in list or map view with radius, listing-type, and planning-horizon filters. Users can add classes, demonstrations, networking events, workshops, chair-rental listings, or employment postings to the current preview, then select a listing for details. Opportunity posts can include role or rental terms, pay or rental rates, and a contact email; the contact link opens the user's email application, but Sasso does not send applications or messages. Added listings are not published or saved. The event form uses a manually entered approximate distance because locations are not geocoded. The sample event sign-up form supports up to three attendees; attendee names create an in-app preview notification, but attendee emails are not retained and no confirmation is sent. Sample venues and distances are fictional; the city/ZIP field is not geocoded and no location is sent to a service.
+## The Problem We're Solving
 
-The salon workspace and Promotions page share employee profiles, so assigned appointments and stylist-specific offers use the same employee record. The salon calendar can be filtered by employee. Employee profiles include a role, bio, and optional image (up to 2 MB); photos are held in browser memory and are not uploaded or saved. The Promotions page also previews a salon profile, time-limited service offers, location matching, and a client booking-request flow. Location matching uses a manually entered city or ZIP against the salon profile; it does not use GPS, geocoding, or calculate distance. Service-menu bookings are the first persisted workflow: in Jira, Forge storage saves the service menu, booking requests, and confirmed appointments and client records for authorized salon accounts. In the standalone Vite preview, those same records are saved only in that browser's local storage. Promotion booking requests remain preview-only. The calendar and booking-request flows reject overlapping appointments and pending booking requests for the same employee, including manual calendar appointments without a service-booking ID; different employees and non-overlapping times remain available. Forge creation and confirmation also check saved pending requests and appointments. These checks use separate storage reads and writes, so simultaneous requests can still race; they are not an atomic reservation guarantee. Manual calendar appointments remain preview-only and are not visible to Forge or other browser sessions. Confirmed appointments can now be cancelled from the appointment details. Cancellation updates the appointment and creates in-app client and stylist notices. Rescheduling is not implemented yet. The standalone preview does not represent live availability. The same email cannot request a promotion again while it is pending or booked; a completed promotion appointment counts as that email's one use. Offer usage is inferred from completed preview appointments. Salon profiles, employee profiles, offers, and notifications remain preview data—not published listings—and reset when the app is refreshed.
+In cosmetology, promoting yourself or finding professional opportunities often means navigating multiple platforms. A stylist looking for a new employee might turn to Indeed or Facebook. Someone advertising an available rental chair might rely on a social media post or a physical sign outside their business. Professionals searching for classes, networking opportunities, or industry events face similar challenges.
 
-The salon profile includes a sample service menu with employee-specific prices. Clients can compare entries such as Haircut with Jordan ($150), Partial blonde with Maya ($175), and Full blonde with Maya ($255), then choose a listing to send a direct booking request without needing a promotion. The first authorized owner or manager initializes the sample menu in Forge; owners and managers can then add, edit, or remove service/employee prices. The appointment form uses the same menu. Menu prices and direct service requests are not published to clients; local Vite preview data is saved only in that browser.
+Career mobility presents another major barrier. Moving to a new city, changing salons, or starting somewhere new can be intimidating when so much of a professional's success depends on building and maintaining a clientele.
 
-The current Sasso Pro sidebar identifies this preview as the Cosmetology edition. Forge supplies the signed-in Atlassian account; the app does not create Sasso accounts yet. Separate Esthetics or other professional dashboards would need an onboarding or account setting to select an edition and then load the corresponding service menu and workspace sections. Those alternate editions are not implemented yet.
+Sasso Pro aims to make those transitions easier by creating a connected environment where professionals can discover opportunities, build relationships, promote their services, and grow their businesses.
 
-The Salon Operations page is linked below Why Choose Sasso Pro. It uses Forge storage and backend resolvers for the authorized Atlassian account directory. A Jira site administrator must claim the first owner role; the owner can authorize manager, stylist, or receptionist accounts by account ID. An account is marked linked after that account signs in to Sasso Pro. This first storage model supports one salon workspace per Jira app installation. Owners and managers can manage the service menu and see all persisted service bookings; only the owner can grant or revoke employee access. Stylists can see and respond only to requests assigned to their stylist profile and see their associated booking clients and appointments. Receptionists can manage salon booking requests and cancellations across the schedule, with contact details needed for booking, but do not receive client history/preferences, formulas, inventory, retail, communication-provider settings, or employee account lists. Salon customers and other unauthorized Atlassian accounts cannot call the private workspace resolvers. Other client edits, manual calendar appointments, promotions, formulas, and inventory workflows are still previews, not persisted business records. The manifest requests `read:jira-work`, `read:jira-user`, and `storage:app`; deployment and scope approval are still required before Forge storage can be used in Jira.
+## Why Cosmetology?
 
-Salon Operations keeps the employee and access overview as its default tab and includes per-account settings for the workspace color, default appointment length, and first day of the calendar week. These settings are stored in Forge for authorized accounts and affect the signed-in user's workspace. The Connected Accounts area lists Square as a potential partnership for payment method option synching with the system; Square is not connected, and no payment processing or sync is implemented.
+Cosmetology is the first industry represented in the Sasso Pro dashboard. This decision comes from eight years of firsthand experience in the industry and a personal connection to a family-owned business that has served its community for generations.
 
-Dashboard sections, including Inventory and Retail, are enabled by default. Salon owners and managers can enable, disable, and reorder sections under Salon Operations → Settings. In Jira, the layout is saved in Forge storage for the salon; the standalone preview saves it in that browser only. Disabling a section hides its navigation entry without deleting its data or functionality. Salon Workspace and utility navigation remain pinned and are not reordered. When Inventory is active, any formula recorded from inventory products is automatically deducted when the appointment is completed; appointments without a formula can still be completed. When Inventory is inactive, formulas can be saved for reference without changing stock.
+That experience revealed an opportunity: the tools professionals need already exist, but they are scattered across different platforms. Sasso Pro brings those needs together.
 
-When Retail is active, salon staff can list existing inventory products, set a retail price and description, and hide or offer a product to clients. In the Promotions booking preview, clients can request product add-ons for salon pickup and pay in person. Product packages are held while booking requests are pending or confirmed; declining a request or cancelling a product reservation releases the hold. Marking products paid in person deducts unopened packages and records a retail sale in Inventory activity. Shipping and online payment are not implemented. Catalogs, reservations, and sales are browser-only preview data.
+## The Sasso Pro Ecosystem
 
-The top-bar inbox contains sample client messages and supports preview-only replies. The notification bell creates local notifications for booking requests, retail reservations, community class sign-ups, and appointment cancellations. These communications are not delivered to clients, not saved, and reset when the app is refreshed. “Draft with Rovo” opens the Forge Rovo Reply Assistant with a selected sample message and a prompt to draft a response. Staff must review and copy the result; it is not inserted or sent automatically. Rovo works only from the installed Jira app when enabled, and this app has not been deployed.
+The platform is designed to connect professional workflows including:
 
-Email and text delivery are optional and configurable by salon owners or managers under Salon Operations → Settings. The app supports Resend for email and Twilio for SMS, but neither provider is required; delivery can remain disabled while in-app inbox and notification messages continue to work. Provider API keys and tokens are stored as Forge secrets, not in the frontend or project files. Switching providers later requires updating the communication adapter and settings rather than changing appointment or cancellation logic.
+- **Client Management & Appointments:** Organize client information and salon scheduling.
+- **Promotions & Clientele Growth:** Help established and emerging professionals attract new business through targeted offers and promotions.
+- **Professional Opportunities:** Create a centralized place to discover employment opportunities, advertise available rental chairs, and connect with other professionals.
+- **Community & Events:** Discover industry classes, demonstrations, workshops, and networking opportunities.
+- **Education:** Make professional learning and skill development more accessible.
+- **Inventory & Retail:** Support salon product and inventory workflows.
 
-The booking preview lets a client select one optional service add-on after choosing a service, including sample options such as Deep conditioner (+$5). The salon's appointment form also provides service and add-on dropdowns. The salon sees the selected add-on and its price on the pending request and confirmed appointment. Add-ons are fixed sample options validated by the resolver; they are not configurable yet, and no payment is collected.
+The Promotions concept is especially important to the platform's mission. Whether someone is new to the industry, relocating, changing salons, or simply looking to expand their clientele, promotions can provide a way to introduce themselves to new customers and build business.
 
-Education is an optional, reorderable dashboard section with a sample marketplace of free and paid digital classes, filters, and a My Learning library for watched, liked, and saved classes. The sample “How to: Surfer Blonde Balayage” course demonstrates the paid-class flow. Preview purchases do not collect payment; they only unlock sample course details and progress controls. No course video files, payment provider, or saved learning data are connected, and the library resets when the app is refreshed.
+## Built on Atlassian
 
-See [developer.atlassian.com/platform/forge/](https://developer.atlassian.com/platform/forge) for documentation and tutorials explaining Forge.
+Sasso Pro uses the Atlassian Forge platform to bring professional operations into a centralized workspace. Its architecture is intended to support a broader ecosystem of specialized industries, beginning with cosmetology.
 
-See [Global full page](https://developer.atlassian.com/platform/forge/manifest-reference/modules/global-full-page/) for
-information on how to use this module. 
+The long-term vision is not simply to create another salon application. It is to make professional tools, opportunities, education, and connections easier to access through one integrated ecosystem.
 
-## Requirements
+## Future Vision: Connecting Professionals and Consumers
 
-See [Set up Forge](https://developer.atlassian.com/platform/forge/set-up-forge/) for instructions to get set up.
+Sasso Pro is the professional foundation of a larger ecosystem. A separate consumer-facing Sasso application is envisioned as the next stage of development.
 
-## Development
+The future application would allow clients to discover participating professionals and businesses, explore available promotions, and connect with services. Together, the two applications would create a more connected experience between professionals and the communities they serve.
 
-1. **Install top-level dependencies:**
+While the consumer application is part of the long-term vision, this Codegeist submission focuses on the professional-facing Sasso Pro platform built on Atlassian Forge.
 
-   ```sh
-   npm install
-   ```
+## Current Platform & Features
 
-2. **Install frontend dependencies:**
+Sasso Pro is designed as a centralized workspace for salon professionals, with cosmetology serving as the first industry implementation.
 
-   ```sh
-   cd static/hello-world
-   npm install
-   ```
+The current platform includes:
 
-3. **Start the Vite dev server:**
+- **Salon Dashboard:** A customizable workspace for salon operations.
+- **Client Management:** Client directory and appointment-related workflows.
+- **Calendar:** Appointment scheduling, employee assignments, and calendar management.
+- **Salon Operations:** Employee profiles, role-based access, and workspace settings.
+- **Inventory:** Product inventory and stock management.
+- **Retail:** Retail product listings connected to salon inventory.
+- **Promotions:** Create and manage salon offers and assign them to stylists.
+- **Community:** Developing professional community features for events, networking, employment, and rental opportunities.
+- **Education:** A learning area for professional courses and continuing education.
 
-   ```sh
-   cd static/hello-world
-   npm start
-   ```
+### Implementation Status
 
-   This starts the Vite dev server on `http://localhost:3000` with hot module
-   replacement (HMR).
+Sasso Pro is an actively developing platform built on Atlassian Forge. The current version includes working salon management features, including client management, appointment scheduling, inventory, retail, promotions, community, and education.
 
-   The standalone Vite preview saves service-menu bookings, their confirmed
-   appointments, and their client records in this browser only. Use fictional
-   data there; it is not shared with Jira or other devices. Other preview
-   workflows still reset when the app is refreshed.
+Core workspace data and several feature records are saved using Forge storage for authorized salon accounts. Some features are still being expanded, and functionality and data persistence can vary depending on the workflow.
 
-4. **Start the Forge tunnel** (from the repo root, in a separate terminal):
+This submission represents the current foundation of Sasso Pro, with plans to continue improving existing features and expanding the platform over time.
 
-   ```sh
-   forge tunnel
-   ```
+## Future Project Roadmap
 
-   The tunnel proxies the frontend to the Vite dev server instead of the built files. 
-   Edits to the frontend are reflected live via HMR — no rebuild or page reload needed.
+Sasso Pro is being developed with the goal of expanding beyond cosmetology into other specialized professional and trade industries.
 
-   > **Note:** Opening `http://localhost:3000` directly loads the preview workflows,
-   > but Salon Operations needs the authenticated Forge bridge and will show an
-   > unavailable message. To use account management, open the app through Jira while
-   > tunneling. Tunneling Custom UI is only supported in Chrome and Firefox. If you
-   > change `manifest.yml`, deploy the updated scopes before testing in Jira.
+Future development priorities include:
 
-### Building for deploy
+- Expanding industry-specific dashboards and workflows.
+- Developing the separate consumer-facing Sasso application.
+- Expanding professional networking and opportunity discovery.
+- Introducing AI-assisted business reporting and administrative tools through potential Atlassian Rovo integration.
+- Improving connections between professionals, businesses, education providers, and consumers.
 
-```sh
-cd static/hello-world
-npm run build     
-```
+The long-term goal is to create a connected ecosystem that makes professional resources, career mobility, and business growth more accessible across specialized industries.
 
-### Quick deploy
+## Technology Stack
 
-- Deploy your app by running:
-```
-forge deploy
-```
+- Atlassian Forge
+- Jira platform integration
+- React
+- JavaScript
+- Node.js
+- Vite
+- Forge storage and backend resolvers
+- Custom UI
 
-- Install your app in an Atlassian site by running:
-```
-forge install
-```
+Sasso Pro uses Atlassian Forge to connect its professional workspace to the Jira environment, with backend resolvers and Forge storage supporting authorized salon workflows.
 
-### Notes
-- Use the `forge deploy` command when you want to persist code changes.
-- Use the `forge install` command when you want to install the app on a new site.
-- Once the app is installed on a site, the site picks up the new app changes you deploy without needing to rerun the install command.
+### Future Development: Atlassian Rovo & AI-Powered Business Intelligence
 
-## Support
+Future Rovo integration could extend beyond reporting into AI-assisted client communication, administrative support, promotional content creation, and professional resource discovery. These capabilities are intended to help professionals reduce administrative work and make better-informed business decisions.
 
-See [Get help](https://developer.atlassian.com/platform/forge/get-help/) for how to get help and provide feedback.
+Salon owners could use Rovo to generate monthly reports based on their business data, helping them understand:
 
-## Codegeist 2026
+- Which promotions are attracting new clientele.
+- Which services and products are performing best.
+- Monthly sales and appointment trends.
+- Employee scheduling and service demand.
+- Inventory usage and potential restocking needs.
+- Opportunities to improve profitability and customer retention.
 
-Track verified contest requirements, judge installation readiness, and optional prize opportunities in the [Codegeist 2026 submission checklist](./CODEGEIST_2026_SUBMISSION_CHECKLIST.md).
+Rather than simply displaying business statistics, future Rovo integration could help interpret the data, identify patterns, and provide recommendations that allow professionals to make more informed business decisions.
+
+This would transform Sasso Pro from an operational workspace into a potential business intelligence tool for specialized industries.
+
+These capabilities are proposed future functionality and are not currently implemented.
+
+## Try Sasso Pro
+
+Sasso Pro is built as an Atlassian Forge application and is accessed through a Jira environment.
+
+**Live Application:** [Open Sasso Pro](https://one-atlas-dqye.atlassian.net/apps/full-page/cc37cbda-fdc6-45e8-9f05-23f790a82805/hello-world)
+
+Sasso Pro requires an Atlassian account and access to the Jira environment where the application is installed. Users must sign in with an authorized Atlassian account to access the application. Access to salon workspace functionality is further controlled through role-based permissions and salon owner authorization. 
+
+## Workspace Setup & Account Authorization
+
+Sasso Pro uses the signed-in Atlassian account to identify and authorize access to salon workspace functionality.
+
+To initialize a salon workspace:
+
+1. Open Sasso Pro from your Jira environment.
+2. Navigate to **Salon Operations**.
+3. A Jira site administrator must claim the initial salon owner role.
+4. The salon owner can authorize additional team members, including managers, stylists, and receptionists.
+5. Authorized accounts can access the salon workspace according to their assigned permissions.
+
+Certain salon records and workspace settings are stored through Atlassian Forge storage for authorized accounts. Connecting and authorizing the salon workspace is necessary for those Forge-backed workflows to function.
+
+
+
